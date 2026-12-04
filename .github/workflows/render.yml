@@ -52,7 +52,7 @@ jobs:
         run: python3 tools/build_audio.py
 
       - name: Typecheck (reported, not fatal)
-        run: npx tsc --noEmit || true
+        run: npx tsc --noEmit 2>&1 | tee tsc.log | tail -20 || true
 
       - name: Fetch Chrome headless shell
         run: npx remotion browser ensure || true
@@ -119,5 +119,5 @@ jobs:
           if [ -d AntreanAirDesa/out ]; then cp AntreanAirDesa/out/*.mp4 clips/ 2>/dev/null || true; fi
           if [ -d AntreanAirDesa/out/stills ]; then cp AntreanAirDesa/out/stills/*.png stills/ 2>/dev/null || true; fi
           git add -f clips stills
-          git commit -m "render $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
+          git commit --allow-empty -m "render $(date -u +%Y-%m-%dT%H:%MZ)"
           git push --force origin HEAD:render-output

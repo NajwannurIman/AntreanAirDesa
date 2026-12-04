@@ -138,12 +138,15 @@ export const Part2: React.FC = () => {
   const drumY = drumFly ? 4 * 1.95 * drumFlight * (1 - drumFlight) : 0;
   const drumSpin = drumFly ? 520 * drumFlight : f >= 1500 ? 520 + 18 : 0;
 
-  // ---- the peci ----
-  const peciFlight = prog(f, 1340, 1560);
+  // ---- the peci: knocked off, it arcs up and comes down on its own ----
+  const peciFlight = prog(f, 1340, 1600);
   const peciActive = f >= 1340;
-  const peciX = darmanBaseX + 1.6 * peciFlight;
-  const peciY = 1.78 + 1.5 * Math.sin(peciFlight * Math.PI) * 0.9;
-  const peciZ = darmanBaseZ + 0.4 * peciFlight;
+  const peciX = darmanBaseX + 1.7 * peciFlight;
+  const peciY = Math.max(
+    0,
+    1.9 - 2.7 * peciFlight + 1.35 * Math.sin(peciFlight * Math.PI),
+  );
+  const peciZ = darmanBaseZ + 0.35 * peciFlight;
 
   // ---- the geyser ----
   const geyserPow = smoothstep(prog(f, 1322, 1372)) * (1 - 0.45 * smoothstep(prog(f, 1580, 1740)));

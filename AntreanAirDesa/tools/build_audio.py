@@ -213,7 +213,11 @@ def sfx_gasp():
 
 
 def sfx_ding():
-    return note(1318.5, 0.9, 0.5, 3.4, 1.2) + note(1975.5, 0.7, 0.22, 4.2, 1.0)
+    out = np.zeros(int(1.1 * SR))
+    for sig in (note(1318.5, 0.9, 0.5, 3.4, 1.2), note(1975.5, 0.7, 0.22, 4.2, 1.0)):
+        n = min(len(out), len(sig))
+        out[:n] += sig[:n]
+    return out
 
 
 SFX = {
@@ -391,8 +395,11 @@ def main():
 
     sfx = {}
     for name, fn in SFX.items():
-        sfx[name] = f"audio/{write_wav(f'sfx_{name}.wav', fn(), 0.85)}"
-        print(f"  sfx   {name}")
+        try:
+            sfx[name] = f"audio/{write_wav(f'sfx_{name}.wav', fn(), 0.85)}"
+            print(f"  sfx   {name}")
+        except Exception as exc:  # noqa: BLE001
+            print(f"  sfx   {name} SKIPPED ({exc})")
 
     music = {
         "p1": f"audio/{write_wav('music_p1.wav', build_music(1), 0.7)}",

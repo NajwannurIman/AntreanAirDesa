@@ -581,7 +581,6 @@ export const Character: React.FC<{
         <Face pose={p} spec={spec} seed={seed} />
 
         {/* front arm */}
-        <g transform={`rotate(${(p.headTilt * 180) / Math.PI} 0 ${HEAD_Y})`} />
         <Tube pts={[armR[0], armR[1]]} w={0.115} fill={spec.shirt} seed={seed + 45} />
         <Tube pts={[armR[1], armR[2]]} w={0.095} fill={spec.skin} seed={seed + 47} />
         <circle cx={armR[2][0]} cy={armR[2][1]} r={0.052} fill={spec.skin} stroke={INK} strokeWidth={0.016} />
