@@ -103,13 +103,15 @@ export const roughStroke = (
   return out.join(" ");
 };
 
-/** a closed, slightly wobbly polygon */
+/** a closed polygon with hand-wobbled corners and crisp edges */
 export const roughPoly = (pts: P2[], seed = 1, amp = 0.006): string => {
   const j = pts.map((p, i): P2 => [
     p[0] + jit(seed, i * 2, amp),
     p[1] + jit(seed, i * 2 + 1, amp),
   ]);
-  return smoothClosed(j);
+  return (
+    "M" + j.map((p) => `${p[0].toFixed(4)} ${p[1].toFixed(4)}`).join(" L") + " Z"
+  );
 };
 
 export const roughEllipse = (

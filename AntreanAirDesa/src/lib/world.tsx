@@ -20,8 +20,8 @@ export const L = {
   valveX: 0.2,
   tapX: 3.2,
   tapY: 0.85,
-  towerX: 7.2,
-  towerZ: -8.8,
+  towerX: 11.5,
+  towerZ: -15,
   queueZ: -5.2,
   queue: [2.87, 2.0, 1.2, 0.35, -0.5],
   bimax: -1.6,
@@ -399,7 +399,7 @@ export const Pipeline: React.FC<{
         fill="#9fb0bd"
       />
       {/* riser to the tap */}
-      <Tube3D proj={proj} a={[L.tapX, L.pipeY, L.pipeZ + dz * 0.5]} b={[L.tapX, L.tapY, L.pipeZ + dz * 0.5]} r={0.2} fill="#9fb0bd" />
+      <Tube3D proj={proj} a={[L.tapX, L.pipeY, L.pipeZ + dz * 0.5]} b={[L.tapX, L.tapY + 0.07, L.pipeZ + dz * 0.5]} r={0.2} fill="#9fb0bd" />
 
       {/* collars */}
       {[-5.4, -3.0, 2.6].map((x) => (

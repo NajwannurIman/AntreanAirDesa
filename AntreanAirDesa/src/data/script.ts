@@ -182,11 +182,23 @@ export const musicVolume = (part: 1 | 2, f: number, base = 0.5): number => {
 
 /* ------------------------------- camera helpers ------------------------------- */
 
-export const camAt = (subject: V3, dist: number, az: number, h: number, fov = 42): Cam => {
+/**
+ * `lift` raises the aim point above the subject. In a 9:16 frame this pushes
+ * the action down into the lower two thirds instead of leaving it floating
+ * mid-frame over an empty foreground.
+ */
+export const camAt = (
+  subject: V3,
+  dist: number,
+  az: number,
+  h: number,
+  fov = 42,
+  lift = 0.9,
+): Cam => {
   const a = (az * Math.PI) / 180;
   return {
     pos: [subject[0] + Math.sin(a) * dist, h, subject[2] + Math.cos(a) * dist],
-    target: subject,
+    target: [subject[0], subject[1] + lift, subject[2]],
     fov,
   };
 };

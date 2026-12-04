@@ -73,19 +73,19 @@ jobs:
         run: |
           npx remotion render src/index.ts AntreanAirDesaPart1 \
             out/Antrean_Air_Desa_Part_1_PREVIEW.mp4 \
-            --scale=0.3333333 --crf=30 --concurrency=4 --audio-bitrate=96k --log=error
+            --scale=0.3333333333333333 --crf=30 --concurrency=4 --audio-bitrate=96k --log=error
           npx remotion render src/index.ts AntreanAirDesaPart2 \
             out/Antrean_Air_Desa_Part_2_PREVIEW.mp4 \
-            --scale=0.3333333 --crf=30 --concurrency=4 --audio-bitrate=96k --log=error
+            --scale=0.3333333333333333 --crf=30 --concurrency=4 --audio-bitrate=96k --log=error
 
       - name: Render finals (720 x 1280)
         run: |
           npx remotion render src/index.ts AntreanAirDesaPart1 \
             out/Antrean_Air_Desa_Part_1.mp4 \
-            --scale=0.6666667 --crf=18 --concurrency=4 --audio-bitrate=192k --log=error
+            --scale=0.6666666666666666 --crf=18 --concurrency=4 --audio-bitrate=192k --log=error
           npx remotion render src/index.ts AntreanAirDesaPart2 \
             out/Antrean_Air_Desa_Part_2.mp4 \
-            --scale=0.6666667 --crf=18 --concurrency=4 --audio-bitrate=192k --log=error
+            --scale=0.6666666666666666 --crf=18 --concurrency=4 --audio-bitrate=192k --log=error
 
       - name: Quality check
         run: |

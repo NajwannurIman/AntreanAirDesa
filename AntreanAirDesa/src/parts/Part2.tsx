@@ -190,7 +190,17 @@ export const Part2: React.FC = () => {
       render: () => (
         <Character spec={spec} pose={pose}>
           {({ handR }) => (
-            <Bucket x={handR[0]} y={handR[1] - 0.36} fill={fill} seed={i + 5} />
+            <Bucket
+              x={handR[0]}
+              y={handR[1] - 0.36}
+              fill={fill}
+              seed={i + 5}
+              spill={
+                q.id === "sari" || q.id === "warga1"
+                  ? smoothstep(prog(f, 1722, 1772))
+                  : 0
+              }
+            />
           )}
         </Character>
       ),
