@@ -1,0 +1,26 @@
+{
+  "name": "antrean-air-desa",
+  "version": "1.0.0",
+  "description": "Antrean Air Desa: Si Paling Duluan — two-part vertical short film, drawn in code",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "audio": "python3 tools/build_audio.py",
+    "render:preview": "remotion render src/index.ts AntreanAirDesaPart1 out/Antrean_Air_Desa_Part_1_PREVIEW.mp4 --scale=0.3333333 --crf=30",
+    "render:final": "remotion render src/index.ts AntreanAirDesaPart1 out/Antrean_Air_Desa_Part_1.mp4 --scale=0.6666667 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  }
+}
